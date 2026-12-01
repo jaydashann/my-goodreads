@@ -56,7 +56,7 @@ export default function Tiles() {
   return (
     <div className="@container">
       <div className="columns-2 gap-4 @min-[488px]:columns-[236px]">
-        {data.map((book, i) => (
+        {data.map((book) => (
           <div
             key={book.id}
             className="text-center text-textcolor mb-4 break-inside-avoid rounded-2xl bg-background"
@@ -74,9 +74,8 @@ export default function Tiles() {
               </Button>
             </div>
             <div className=" flex w-full min-w-0 px-1 pt-1 text-left text-sm font-medium">
-              <h1 title={book.title}>{book.title}</h1>
               <p className="truncate" title={book.author}>
-                : {book.author}
+                {book.title} : {book.author}
               </p>
             </div>
             {/* <div className="bg-background text-primary font-semibold p-1 m-2 mb-1 rounded">

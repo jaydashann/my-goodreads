@@ -129,14 +129,14 @@ function AddBook({ open, onOpenChange }: AddBookProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-primary overflow-visible sm:max-w-[600px]">
+      <DialogContent className="bg-white border-primary overflow-visible sm:max-w-[600px]">
         <DialogHeader>
           <DialogTitle>Add New Book</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit}>
           <div className="flex-col">
             <input
-              className="mb-4 shadow appearance-none border-2 border-background rounded w-full py-2 px-3 text-textcolor leading-tight focus:outline-none focus:shadow-outline"
+              className="bg-primary mb-4 appearance-none border-1 border-zinc-500/30 rounded-xl w-full py-2 px-3 text-black leading-tight focus:outline-none focus:shadow-outline"
               id="title"
               type="text"
               placeholder="Title"
@@ -144,7 +144,7 @@ function AddBook({ open, onOpenChange }: AddBookProps) {
               onChange={(e) => setTitle(e.target.value)}
             ></input>
             <input
-              className="mb-4 shadow appearance-none border-2 border-background rounded w-full py-2 px-3 text-textcolor leading-tight focus:outline-none focus:shadow-outline"
+              className="bg-primary mb-4 appearance-none border-1 border-zinc-500/30 rounded-xl w-full py-2 px-3 text-textcolor leading-tight focus:outline-none focus:shadow-outline"
               id="author"
               type="text"
               placeholder="Author"
@@ -152,13 +152,13 @@ function AddBook({ open, onOpenChange }: AddBookProps) {
               onChange={(e) => setAuthor(e.target.value)}
             ></input>
             <textarea
-              className="resize-y shadow appearance-none border-2 border-background rounded w-full py-2 px-3 text-textcolor leading-tight focus:outline-none focus:shadow-outline"
+              className="bg-primary resize-y appearance-none border-1 border-zinc-500/30 rounded-xl w-full py-2 px-3 text-textcolor leading-tight focus:outline-none focus:shadow-outline"
               id="description"
               placeholder="Description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             ></textarea>
-            <div className="flex">
+            <div className="bg-white flex pt-1">
               <Dropdown
                 options={Object.keys(STATUS_VALUES)}
                 value={status}
@@ -167,7 +167,7 @@ function AddBook({ open, onOpenChange }: AddBookProps) {
 
               <StarRating value={ratings} onChange={setRatings} />
             </div>
-            <div className="border-2 border-background rounded w-full mb-4">
+            <div className="bg-primary border-1 border-zinc-500/30 rounded-xl w-full mb-4">
               <Datepicker
                 placeholder="Date Started and Finished"
                 popoverDirection="up"
@@ -176,31 +176,35 @@ function AddBook({ open, onOpenChange }: AddBookProps) {
                 onChange={(newValue) => setValue(newValue)}
                 showShortcuts={false}
                 inputClassName={
-                  "w-full text-textcolor text-md bg-primary pl-3 p-2"
+                  "w-full text-textcolor text-md bg-primary pl-3 p-2 rounded-xl"
                 }
               />
             </div>
 
             <textarea
-              className="resize-y shadow appearance-none border-2 border-background rounded w-full py-2 px-3 mb-1 text-textcolor leading-tight focus:outline-none focus:shadow-outline"
+              className="bg-primary resize-y appearance-none border-1 border-zinc-500/30 rounded-xl w-full py-2 px-3 mb-1 text-textcolor leading-tight focus:outline-none focus:shadow-outline"
               id="notes"
               placeholder="Notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
             ></textarea>
 
-            <label className=" text-sm text-background font-small">
+            <label className="text-sm text-black font-small">
               Upload Book Cover
             </label>
             <input
-              className="p-2 mb-4 mt-1 cursor-pointer bg-background border-2 border-background text-primary text-sm rounded rounded-base focus:ring-brand focus:border-brand block w-full shadow-xs file:bg-primary file:text-background hover:file:bg-primary/80 file:p-1 file:pr-2 file:pl-2 file:rounded file:mr-2"
+              className="p-2 mb-4 mt-1 cursor-pointer bg-primary border-1 border-zinc-500/30 text-gray-400 text-sm rounded-xl rounded-base focus:ring-brand focus:border-brand block w-full  file:bg-white file:text-gray-400 hover:file:bg-gray-300/50 file:p-1 file:pr-2 file:pl-2 file:rounded file:mr-2 file:ml-1"
               id="file_input"
               type="file"
               onChange={(e) => setCover(e.target.files?.[0] ?? null)}
             ></input>
 
             <div className="flex justify-end mt-2">
-              <Button type="submit" disabled={addMutation.isPending}>
+              <Button
+                className="bg-secondary text-white hover:bg-secondary/80"
+                type="submit"
+                disabled={addMutation.isPending}
+              >
                 {addMutation.isPending ? "Adding..." : "Add"}
               </Button>
             </div>
