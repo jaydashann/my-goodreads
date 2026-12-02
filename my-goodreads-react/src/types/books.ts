@@ -30,7 +30,9 @@ export type NewBook = {
   book_cover: File | null;
 };
 
-export type AddBookProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
+export const STATUS_VALUES: Record<string, string> = {
+  "Want To Read": "want-to-read",
+  "Currently Reading": "currently-reading",
+  Read: "read",
+  "Did Not Finish": "did-not-finish",
 };

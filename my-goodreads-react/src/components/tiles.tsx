@@ -1,49 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { publicInstance } from "../api/api";
+import { fetchBookData, getCoverUrl } from "../service/books-service";
+import type { Book } from "../types/books";
 import { BookInfo } from "./book-info-dialog";
 import Card from "./card";
-import { Star } from "./star-rating";
+// import { Star } from "./star-rating";
+import { EditBook } from "./edit-book-dialog";
 import { Button } from "./ui/button";
 
-type Books = {
-  id: string;
-  user_id: string;
-  book_cover: string | null;
-  title: string;
-  author: string;
-  description: string;
-  status: string;
-  rating: number;
-  notes: string;
-  started_at: string;
-  completed_at: string;
-  created_at: string;
-  updated_at: string;
-};
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
-export async function fetchBookData() {
-  const result = await publicInstance.get<Books[]>("/books");
-  return result.data;
-}
-
-export function getCoverUrl(cover: string | null): string | null {
-  if (!cover) return null;
-  if (cover.startsWith("http")) return cover;
-  return `${API_BASE_URL}/uploads/covers/${cover.replace(/^\//, "")}`;
-}
-
-const STATUS_VALUES: Record<string, string> = {
-  "want-to-read": "Want To Read",
-  "currently-reading": "Currently Reading",
-  read: "Read",
-  "did-not-finish": "Did Not Finish",
-};
-
 export default function Tiles() {
-  const [selectedBook, setSelectedBook] = useState<Books | null>(null);
+  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isInfoOpen, setIsInfoOpen] = useState(false);
 
   const { status, data, error } = useQuery({
     queryKey: ["BOOK_DATA"],
@@ -59,8 +27,11 @@ export default function Tiles() {
         {data.map((book) => (
           <div
             key={book.id}
-            className="text-center text-textcolor mb-4 break-inside-avoid rounded-2xl bg-background"
-            onClick={() => setSelectedBook(book)}
+            className="text-center text-textcolor mb-4 break-inside-avoid rounded-2xl bg-background cursor-pointer"
+            onClick={() => {
+              setSelectedBook(book);
+              setIsInfoOpen(true);
+            }}
           >
             <div className="group relative rounded-xl shadow-md w-full overflow-hidden rounded">
               {/* <div className="absolute inset-0 bg-gradient-to-b from-black rounded-xl opacity-0 hover:opacity-100 transition-all duration-300 ease-in-out"></div> */}
@@ -69,6 +40,11 @@ export default function Tiles() {
               <Button
                 variant={"edit"}
                 className="absolute right-2 top-2 z-10 opacity-0 group-hover:opacity-100 bg-red font-medium m-1"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setSelectedBook(book);
+                  setIsEditOpen(true);
+                }}
               >
                 Edit
               </Button>
@@ -102,10 +78,13 @@ export default function Tiles() {
       </div>
       <BookInfo
         book={selectedBook}
-        open={selectedBook !== null}
-        onOpenChange={(open) => {
-          if (!open) setSelectedBook(null);
-        }}
+        open={isInfoOpen}
+        onOpenChange={setIsInfoOpen}
+      />
+      <EditBook
+        book={selectedBook}
+        open={isEditOpen}
+        onOpenChange={setIsEditOpen}
       />
     </div>
   );
