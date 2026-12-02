@@ -14,15 +14,18 @@ import MessageBar from "./message-bar";
 import SettingsBar from "./settings-bar";
 import UpdatesBar from "./updates-bar";
 
+type Panel = "book" | "settings" | "updates" | "message" | null;
+
 export default function SideIconBar() {
-  const [bookPanel, setBookPanel] = useState(false);
-  const [settingsPanel, setSettingsPanel] = useState(false);
-  const [updatesPanel, setUpdatesPanel] = useState(false);
-  const [messagePanel, setMessagePanel] = useState(false);
+  const [activePanel, setActivePanel] = useState<Panel>(null);
   const navigate = useNavigate();
   const location = useLocation();
   const dashboard = location.pathname === "/dashboard";
-  const [panel, setPanel] = useState(false);
+
+  const togglePanel = (panel: Exclude<Panel, null>) =>
+    setActivePanel((curr) => (curr === panel ? null : panel));
+
+  const closePanel = () => setActivePanel(null);
 
   return (
     <div className="flex">
@@ -57,27 +60,29 @@ export default function SideIconBar() {
           </div>
           <div className="text-3xl m-6">
             <IconLabel
-              icon={bookPanel ? MdAddBox : MdOutlineAddBox}
+              icon={activePanel === "book" ? MdAddBox : MdOutlineAddBox}
               label="Create"
-              onClick={() => setBookPanel((curr) => !curr)}
+              onClick={() => togglePanel("book")}
               variant={"side"}
               textVariant={"side"}
             />
           </div>
           <div className="text-3xl m-2">
             <IconLabel
-              icon={updatesPanel ? PiBellFill : PiBell}
+              icon={activePanel === "updates" ? PiBellFill : PiBell}
               label="Updates"
-              onClick={() => setUpdatesPanel((curr) => !curr)}
+              onClick={() => togglePanel("updates")}
               variant={"side"}
               textVariant={"side"}
             />
           </div>
           <div className="text-3xl m-6">
             <IconLabel
-              icon={messagePanel ? AiFillMessage : AiOutlineMessage}
+              icon={
+                activePanel === "message" ? AiFillMessage : AiOutlineMessage
+              }
               label="Messages"
-              onClick={() => setMessagePanel((curr) => !curr)}
+              onClick={() => togglePanel("message")}
               variant={"side"}
               textVariant={"side"}
             />
@@ -86,23 +91,22 @@ export default function SideIconBar() {
         <div className="flex flex-col items-center m-5 mt-110">
           <div className="text-3xl">
             <IconLabel
-              icon={settingsPanel ? IoMdSettings : IoSettingsOutline}
+              icon={
+                activePanel === "settings" ? IoMdSettings : IoSettingsOutline
+              }
               label="Settings & Support"
               variant={"side"}
               textVariant={"side"}
-              onClick={() => setSettingsPanel((curr) => !curr)}
+              onClick={() => togglePanel("settings")}
             />
           </div>
         </div>
       </div>
 
-      <AddBookBar open={bookPanel} onClose={() => setBookPanel(false)} />
-      <SettingsBar
-        open={settingsPanel}
-        onClose={() => setSettingsPanel(false)}
-      />
-      <UpdatesBar open={updatesPanel} onClose={() => setUpdatesPanel(false)} />
-      <MessageBar open={messagePanel} onClose={() => setMessagePanel(false)} />
+      <AddBookBar open={activePanel === "book"} onClose={closePanel} />
+      <SettingsBar open={activePanel === "settings"} onClose={closePanel} />
+      <UpdatesBar open={activePanel === "updates"} onClose={closePanel} />
+      <MessageBar open={activePanel === "message"} onClose={closePanel} />
     </div>
   );
 }

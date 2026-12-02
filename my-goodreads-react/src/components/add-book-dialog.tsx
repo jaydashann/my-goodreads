@@ -1,60 +1,17 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import Datepicker, { type DateValueType } from "react-tailwindcss-datepicker";
-import { publicInstance } from "../api/api";
+import { createBook } from "../service/books-service";
+import { STATUS_VALUES } from "../types/books";
 import Dropdown from "./dropdown";
 import StarRating from "./star-rating";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
 
-type Book = {
-  id: string;
-  user_id: string;
-  book_cover: string | null;
-  title: string;
-  author: string;
-  description: string;
-  status: string;
-  rating: number;
-  notes: string;
-  started_at: string;
-  completed_at: string;
-  created_at: string;
-  updated_at: string;
-};
-
-type NewBook = {
-  title: string;
-  author: string;
-  description: string;
-  status: string;
-  rating: number;
-  notes: string;
-  started_at: string | null;
-  completed_at: string | null;
-  book_cover: File | null;
-};
-
 type AddBookProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };
-
-async function createBook(book: NewBook) {
-  const formData = new FormData();
-  formData.append("title", book.title);
-  formData.append("author", book.author);
-  formData.append("description", book.description);
-  formData.append("status", book.status);
-  formData.append("notes", book.notes);
-  formData.append("rating", String(book.rating));
-  if (book.started_at) formData.append("started_at", book.started_at);
-  if (book.completed_at) formData.append("completed_at", book.completed_at);
-  if (book.book_cover) formData.append("book_cover", book.book_cover);
-
-  const result = await publicInstance.post<Book[]>("/books", formData);
-  return result.data;
-}
 
 function AddBook({ open, onOpenChange }: AddBookProps) {
   const queryClient = useQueryClient();
@@ -70,13 +27,6 @@ function AddBook({ open, onOpenChange }: AddBookProps) {
     startDate: null,
     endDate: null,
   });
-
-  const STATUS_VALUES: Record<string, string> = {
-    "Want To Read": "want-to-read",
-    "Currently Reading": "currently-reading",
-    Read: "read",
-    "Did Not Finish": "did-not-finish",
-  };
 
   const toDateString = (d: Date | string | null | undefined) => {
     if (!d) return null;

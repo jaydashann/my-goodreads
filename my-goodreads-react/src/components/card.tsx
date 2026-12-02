@@ -1,5 +1,3 @@
-import { Button } from "./ui/button";
-
 type CardProps = { image: string | null };
 
 const Card = ({ image }: CardProps) => {

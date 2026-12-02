@@ -1,43 +1,26 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { FaRegHeart } from "react-icons/fa";
 import { LuMessageCircle } from "react-icons/lu";
 import { MdMoreHoriz } from "react-icons/md";
 import { RiShare2Line } from "react-icons/ri";
-import { publicInstance } from "../api/api";
+import { deleteBook, getCoverUrl } from "../service/books-service";
+import type { Book } from "../types/books";
 import Card from "./card";
-import { getCoverUrl } from "./tiles";
+import { EditBook } from "./edit-book-dialog";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
 
-type Books = {
-  id: string;
-  user_id: string;
-  book_cover: string | null;
-  title: string;
-  author: string;
-  description: string;
-  status: string;
-  rating: number;
-  notes: string;
-  started_at: string;
-  completed_at: string;
-  created_at: string;
-  updated_at: string;
-};
-
 type BookInfoProps = {
-  book: Books | null;
+  book: Book | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };
 
-async function deleteBook(id: string) {
-  const result = await publicInstance.delete<Books[]>(`/books/${id}`);
-  return result.data;
-}
-
 function BookInfo({ book, open, onOpenChange }: BookInfoProps) {
   const queryClient = useQueryClient();
+  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+  const [isEditOpen, setIsEditOpen] = useState(false);
 
   const deleteMutation = useMutation({
     mutationFn: deleteBook,
@@ -91,10 +74,20 @@ function BookInfo({ book, open, onOpenChange }: BookInfoProps) {
                 <Button
                   variant={"edit"}
                   className="pr-48 pl-48 mr-2 self-end bg-primary text-black font-medium h-13 rounded-2xl hover:bg-black/15"
+                  onClick={(event) => {
+                    event?.stopPropagation();
+                    setSelectedBook(book);
+                    setIsEditOpen(true);
+                  }}
                 >
                   Edit
                 </Button>
               </div>
+              <EditBook
+                book={selectedBook}
+                open={isEditOpen}
+                onOpenChange={setIsEditOpen}
+              />
             </div>
           </div>
         )}
