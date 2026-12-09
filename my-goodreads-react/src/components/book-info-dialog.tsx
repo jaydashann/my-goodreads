@@ -26,7 +26,7 @@ function BookInfo({ book, open, onOpenChange }: BookInfoProps) {
     mutationFn: deleteBook,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["books"],
+        queryKey: ["BOOK_DATA"],
         exact: false,
       });
       onOpenChange(false);

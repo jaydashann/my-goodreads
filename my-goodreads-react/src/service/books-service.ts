@@ -20,8 +20,19 @@ export function getCoverUrl(cover: string | null): string | null {
 }
 
 export async function createBook(book: NewBook) {
-  const result = await publicInstance.post<Book[]>(`/books`, book);
-  return result.data;
+  const { book_cover, ...fields } = book;
+  const formData = new FormData();
+
+  Object.entries(fields).forEach(([keyof, value]) => {
+    if (value !== null) formData.append(keyof, String(value));
+  });
+
+  if (book_cover) {
+    formData.append("book_cover", book_cover);
+
+    const result = await publicInstance.post<Book[]>("/books", formData);
+    return result.data;
+  }
 }
 
 export async function deleteBook(id: string) {
