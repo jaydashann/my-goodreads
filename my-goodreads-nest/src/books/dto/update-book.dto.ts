@@ -16,8 +16,14 @@ export const UpdateBookSchema = z
     status: z.enum(bookStatusEnum.enumValues),
     rating: z.coerce.number(),
     notes: z.string(),
-    started_at: z.coerce.string(),
-    completed_at: z.string(),
+    started_at: z.preprocess(
+      (value) => (value === '' ? null : value),
+      z.string().nullable(),
+    ),
+    completed_at: z.preprocess(
+      (value) => (value === '' ? null : value),
+      z.string().nullable(),
+    ),
   })
   .partial();
 

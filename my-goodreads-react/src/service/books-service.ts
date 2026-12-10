@@ -5,7 +5,11 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 type UpdateBookInput = {
   id: string;
-  payload: Partial<Book>;
+  payload: Partial<Omit<Book, "book_cover" | "started_at" | "completed_at">> & {
+    book_cover?: File | null;
+    started_at?: string | null;
+    completed_at?: string | null;
+  };
 };
 
 export async function fetchBookData() {
@@ -20,7 +24,6 @@ export function getCoverUrl(cover: string | null): string | null {
 }
 
 export async function createBook(book: NewBook) {
-<<<<<<< HEAD
   const { book_cover, ...fields } = book;
   const formData = new FormData();
 
@@ -34,10 +37,6 @@ export async function createBook(book: NewBook) {
     const result = await publicInstance.post<Book[]>("/books", formData);
     return result.data;
   }
-=======
-  const result = await publicInstance.post<Book[]>(`/books`, book);
-  return result.data;
->>>>>>> origin/feature/frontend
 }
 
 export async function deleteBook(id: string) {
@@ -46,6 +45,24 @@ export async function deleteBook(id: string) {
 }
 
 export const updateBook = async ({ id, payload }: UpdateBookInput) => {
-  const result = await publicInstance.patch<Book[]>(`/books/${id}`, payload);
-  return result;
+  const { book_cover, ...fields } = payload;
+  const formData = new FormData();
+
+  Object.entries(fields).forEach(([key, value]) => {
+    if (value !== null && value !== undefined) {
+      formData.append(key, String(value));
+    } else if (
+      value === null &&
+      (key === "started_at" || key === "completed_at")
+    ) {
+      formData.append(key, "");
+    }
+  });
+
+  if (book_cover) {
+    formData.append("book_cover", book_cover);
+  }
+
+  const result = await publicInstance.patch<Book[]>(`/books/${id}`, formData);
+  return result.data;
 };
