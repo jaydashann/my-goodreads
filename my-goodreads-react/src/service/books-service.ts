@@ -20,6 +20,7 @@ export function getCoverUrl(cover: string | null): string | null {
 }
 
 export async function createBook(book: NewBook) {
+<<<<<<< HEAD
   const { book_cover, ...fields } = book;
   const formData = new FormData();
 
@@ -33,6 +34,10 @@ export async function createBook(book: NewBook) {
     const result = await publicInstance.post<Book[]>("/books", formData);
     return result.data;
   }
+=======
+  const result = await publicInstance.post<Book[]>(`/books`, book);
+  return result.data;
+>>>>>>> origin/feature/frontend
 }
 
 export async function deleteBook(id: string) {
