@@ -5,7 +5,6 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { and, eq, isNull, ne } from 'drizzle-orm';
-import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { DATABASE_CONNECTION } from '../database/database-connection.js';

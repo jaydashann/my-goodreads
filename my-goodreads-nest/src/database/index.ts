@@ -11,3 +11,6 @@ export type { User };
 import { bookStatusEnum as bookStatus } from '../books/schema.js';
 
 export { bookStatus };
+
+import { genreTable as genre } from '../genre/schema.js';
+export { genre };
