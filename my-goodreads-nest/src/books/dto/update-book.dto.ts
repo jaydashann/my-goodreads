@@ -13,6 +13,10 @@ export const UpdateBookSchema = z
     title: z.string(),
     author: z.string(),
     description: z.string(),
+    genre_ids: z
+      .array(z.string().uuid())
+      .min(1)
+      .refine((ids) => new Set(ids).size === ids.length),
     status: z.enum(bookStatusEnum.enumValues),
     rating: z.coerce.number(),
     notes: z.string(),

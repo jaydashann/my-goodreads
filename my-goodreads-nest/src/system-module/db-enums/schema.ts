@@ -4,4 +4,5 @@ import { SystemModule } from '../system-module.enum.js';
 export const systemModulesDbEnum = pgEnum('sysmodule_enum', [
   SystemModule.Users,
   SystemModule.Books,
+  SystemModule.Genre,
 ]);
