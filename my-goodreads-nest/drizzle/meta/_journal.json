@@ -50,6 +50,13 @@
       "when": 1795071616288,
       "tag": "0006_cooing_big_bertha",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797313368003,
+      "tag": "0007_nice_vector",
+      "breakpoints": true
     }
   ]
 }

@@ -4,10 +4,12 @@ import {
   integer,
   pgEnum,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core';
+import { genreTable } from '../genre/schema.js';
 import { usersTable } from '../users/schema.js';
 
 export const bookStatusEnum = pgEnum('status', [
@@ -34,3 +36,16 @@ export const booksTable = pgTable('books', {
   created_at: timestamp('created_at').defaultNow().notNull(),
   updated_at: timestamp('updated_at').defaultNow().notNull(),
 });
+
+export const bookGenresTable = pgTable(
+  'book_genre',
+  {
+    book_id: uuid('book_id')
+      .notNull()
+      .references(() => booksTable.id, { onDelete: 'cascade' }),
+    genre_id: uuid('genre_id')
+      .notNull()
+      .references(() => genreTable.id, { onDelete: 'cascade' }),
+  },
+  (table) => [primaryKey({ columns: [table.book_id, table.genre_id] })],
+);
